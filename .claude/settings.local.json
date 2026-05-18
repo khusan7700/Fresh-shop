@@ -9,7 +9,9 @@
       "Read(//c/Users/Codelab/.claude/skills/playwright-skill/**)",
       "Bash(node run.js \"C:/Temp/playwright-test-fruit-shop.js\")",
       "Bash(npm install *)",
-      "Bash(npx playwright *)"
+      "Bash(npx playwright *)",
+      "Bash(cat vite.config.js)",
+      "Bash(cat vite.config.ts)"
     ]
   }
 }

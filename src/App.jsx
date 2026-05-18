@@ -3,7 +3,10 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Products from './components/Products';
 import { ProductGridSkeleton } from './components/ProductSkeleton';
+import MobileHero from './components/MobileHero';
 import ThemeToggle from './components/ThemeToggle';
+import { RxHamburgerMenu } from 'react-icons/rx';
+import { IoCloseOutline } from 'react-icons/io5';
 import { Routes, Route, Link, useNavigate, Outlet, Navigate } from 'react-router-dom'
 import Detail from './components/Detail';
 import Title from './components/Title'
@@ -37,6 +40,11 @@ function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark');
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  const goTo = (path) => { navigate(path); closeMenu(); };
 
   useEffect(() => {
     const t = setTimeout(() => setProductsLoading(false), 700);
@@ -111,8 +119,11 @@ function App() {
       {/* ===== Header ===== */}
       <nav className="navbar">
         <div className="navbar-inner">
+
+          {/* 브랜드 */}
           <span className="navbar-brand" onClick={() => navigate('/')}>🍎 과일농장</span>
 
+          {/* 데스크톱 링크 */}
           <div className="navbar-links">
             <span className="nav-link" onClick={() => navigate('/')}>홈으로</span>
             <span className="nav-link" onClick={() => navigate('/detail/1')}>상세페이지</span>
@@ -125,7 +136,8 @@ function App() {
             )}
           </div>
 
-          <div className="navbar-search">
+          {/* 데스크톱 검색 */}
+          <div className="navbar-search desktop-only">
             <input
               type="text"
               className="navbar-search-input"
@@ -138,7 +150,8 @@ function App() {
             )}
           </div>
 
-          <div className="navbar-auth">
+          {/* 데스크톱 인증 */}
+          <div className="navbar-auth desktop-only">
             {isLoggedIn ? (
               <>
                 <span className="navbar-username">{currentUser?.name}님</span>
@@ -190,8 +203,102 @@ function App() {
             )}
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </div>
+
+          {/* 모바일 오른쪽: 장바구니 + 햄버거 */}
+          <div className="mobile-nav-right">
+            {isLoggedIn && (
+              <button className="navbar-cart-btn" onClick={() => navigate('/cart')}>
+                🛒
+                {cartCount > 0 && <span className="navbar-cart-badge">{cartCount}</span>}
+              </button>
+            )}
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <button className="hamburger-btn" onClick={() => setMenuOpen(true)} aria-label="메뉴 열기">
+              <RxHamburgerMenu size={22} color="#fff" />
+            </button>
+          </div>
         </div>
       </nav>
+
+      {/* ===== 모바일 드로어 오버레이 ===== */}
+      {menuOpen && <div className="drawer-overlay" onClick={closeMenu} />}
+
+      {/* ===== 모바일 드로어 ===== */}
+      <div className={`mobile-drawer${menuOpen ? ' open' : ''}`}>
+
+        {/* 드로어 헤더 */}
+        <div className="drawer-header">
+          <span className="drawer-brand">🍎 과일농장</span>
+          <button className="drawer-close-btn" onClick={closeMenu} aria-label="메뉴 닫기">
+            <IoCloseOutline size={26} />
+          </button>
+        </div>
+
+        {/* 사용자 정보 */}
+        {isLoggedIn && (
+          <div className="drawer-user">
+            <div className="drawer-user-avatar">{currentUser?.name?.[0] ?? '👤'}</div>
+            <div>
+              <p className="drawer-user-name">{currentUser?.name}님</p>
+              <p className="drawer-user-email">{currentUser?.email}</p>
+            </div>
+          </div>
+        )}
+
+        {/* 검색 */}
+        <div className="drawer-search">
+          <input
+            type="text"
+            className="drawer-search-input"
+            placeholder="상품 검색..."
+            value={searchTerm}
+            onChange={(e) => dispatch(setSearchTerm(e.target.value))}
+          />
+          {searchTerm && (
+            <button className="drawer-search-clear" onClick={() => { dispatch(clearSearch()); }}>✕</button>
+          )}
+        </div>
+
+        {/* 네비게이션 링크 */}
+        <nav className="drawer-nav">
+          <button className="drawer-nav-item" onClick={() => goTo('/')}>🏠 홈으로</button>
+          <button className="drawer-nav-item" onClick={() => goTo('/about')}>🏢 회사소개</button>
+          <button className="drawer-nav-item" onClick={() => goTo('/board')}>📋 게시판</button>
+          {isLoggedIn && (
+            <button className="drawer-nav-item" onClick={() => goTo('/mypage')}>👤 마이페이지</button>
+          )}
+          {isLoggedIn && (
+            <button className="drawer-nav-item" onClick={() => goTo('/cart')}>
+              🛒 장바구니
+              {cartCount > 0 && <span className="drawer-badge">{cartCount}</span>}
+            </button>
+          )}
+          {currentUser?.role === 'admin' && (
+            <>
+              <button className="drawer-nav-item drawer-nav-admin" onClick={() => goTo('/admin')}>⚙️ 관리자 페이지</button>
+              <button className="drawer-nav-item drawer-nav-admin" onClick={() => goTo('/product-add')}>➕ 상품 등록</button>
+            </>
+          )}
+        </nav>
+
+        {/* 하단 액션 */}
+        <div className="drawer-footer">
+          <div className="drawer-theme-row">
+            <span className="drawer-theme-label">{theme === 'dark' ? '다크 모드' : '라이트 모드'}</span>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          </div>
+          {isLoggedIn ? (
+            <button className="drawer-logout-btn" onClick={() => { handleLogout(); closeMenu(); }}>
+              로그아웃
+            </button>
+          ) : (
+            <div className="drawer-auth-btns">
+              <button className="drawer-login-btn" onClick={() => goTo('/login')}>로그인</button>
+              <button className="drawer-signup-btn" onClick={() => goTo('/signup')}>회원가입</button>
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* ===== Routes ===== */}
       <div className="page-container">
@@ -199,6 +306,7 @@ function App() {
         <Route path="/" element={
           <div>
             <div className="slider"></div>
+            <MobileHero />
             <Title />
 
             {/* 카테고리 탭 + 정렬 */}

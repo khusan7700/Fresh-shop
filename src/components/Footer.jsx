@@ -5,14 +5,13 @@ const Footer = () => {
 
   return (
     <footer className="footer-full">
-      <div className="footer-inner">
 
-        {/* 브랜드 */}
+      {/* ── 데스크톱 ── */}
+      <div className="footer-inner footer-desktop">
         <div className="footer-brand">
           <div className="footer-logo" onClick={() => navigate('/')}>🍎 과일농장</div>
           <p className="footer-brand-desc">
-            전국 300여 농가와 직계약,<br />
-            수확 당일 신선하게 배송합니다.
+            전국 300여 농가와 직계약,<br />수확 당일 신선하게 배송합니다.
           </p>
           <div className="footer-socials">
             <span className="footer-social-btn">📘</span>
@@ -22,7 +21,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* 링크 */}
         <div className="footer-links-group">
           <h4 className="footer-links-title">쇼핑</h4>
           <ul className="footer-links">
@@ -49,10 +47,23 @@ const Footer = () => {
           <p className="footer-contact-hours">평일 09:00 – 18:00<br />토 10:00 – 15:00</p>
           <p className="footer-contact-email">hello@fruitfarm.kr</p>
         </div>
-
       </div>
 
-      {/* 하단 카피 */}
+      {/* ── 모바일 (초경량) ── */}
+      <div className="footer-mobile">
+        <div className="footer-m-top">
+          <span className="footer-m-logo" onClick={() => navigate('/')}>🍎 과일농장</span>
+          <span className="footer-m-tel">📞 1588-1234</span>
+        </div>
+        <div className="footer-m-links">
+          <span onClick={() => navigate('/')}>홈</span>
+          <span onClick={() => navigate('/about')}>회사소개</span>
+          <span onClick={() => navigate('/board')}>문의</span>
+          <span onClick={() => navigate('/cart')}>장바구니</span>
+        </div>
+      </div>
+
+      {/* 카피 (공통) */}
       <div className="footer-bottom">
         <span>© 2025 과일농장, Inc. All Rights Reserved.</span>
         <div className="footer-bottom-links">
