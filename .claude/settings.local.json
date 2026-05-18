@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vite *)",
+      "Bash(npm run *)",
+      "Bash(not exist *)",
+      "PowerShell(New-Item *)",
+      "Skill(playwright-skill)",
+      "Read(//c/Users/Codelab/.claude/skills/playwright-skill/**)",
+      "Bash(node run.js \"C:/Temp/playwright-test-fruit-shop.js\")",
+      "Bash(npm install *)",
+      "Bash(npx playwright *)"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+- [Actual project structure vs CLAUDE.md](project_actual_structure.md) — repo diverges from documented conventions; calibrate reviews accordingly
